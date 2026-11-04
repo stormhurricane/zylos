@@ -7,9 +7,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.BaseIntegrationTest;
+import com.zylos.backend.TestUserHelper;
 import com.zylos.backend.auth.dto.UserResponse;
 import com.zylos.backend.core.exception.ErrorResponse;
-import com.zylos.backend.features.user.SystemRole;
 import com.zylos.backend.features.user.UserRepository;
 import com.zylos.backend.features.user.entity.User;
 import jakarta.servlet.http.Cookie;
@@ -37,23 +37,9 @@ public class AuthLoginIntegrationTest extends BaseIntegrationTest {
         userRepository.deleteAll();
     }
 
-    private User createAndSaveUserToDb() {
-        User user = User.create(
-                "John", 
-                "Doe", 
-                "john.doe@example.com", 
-                "johndoe", 
-                passwordEncoder.encode("password"), 
-                SystemRole.STUDENT
-        );
-        userRepository.save(user);
-
-        return user;
-    }
-
     @Test 
     public void shouldLoginSuccessfully_andReturnJwtCookieAndUserData() throws Exception {
-        User user = createAndSaveUserToDb();
+        User user = TestUserHelper.createAndSaveUserToDb(passwordEncoder, userRepository);
 
         String requestBody = """
             {
@@ -84,7 +70,7 @@ public class AuthLoginIntegrationTest extends BaseIntegrationTest {
 
     @Test 
     public void shouldReturnUnauthorized_whenPasswordIsIncorrect() throws Exception {
-        createAndSaveUserToDb();
+        TestUserHelper.createAndSaveUserToDb(passwordEncoder, userRepository);
         String requestBody = """
             {
                 "identifier": "johndoe",
@@ -109,24 +95,10 @@ public class AuthLoginIntegrationTest extends BaseIntegrationTest {
 
     @Test 
     public void shouldAccessProtectedEndpointMe_whenJwtCookieIsProvided() throws Exception {
-        User user = createAndSaveUserToDb();
-        String requestBody = """
-            {
-                "identifier": "johndoe",
-                "password": "password"
-            }
-                """;
-
-        MvcResult result = mockMvc.perform(
-                post("/api/v1/auth/login")
-                    .contentType("application/json")
-                    .content(requestBody)   
-        )
-                .andExpect(status().isOk())
-                .andReturn();
+        User user = TestUserHelper.createAndSaveUserToDb(passwordEncoder, userRepository);
 
         // jwtCookie depends on cookie Naming
-        Cookie cookie = result.getResponse().getCookie("jwt");
+        Cookie cookie = TestUserHelper.getJwtCookieForUser(mockMvc);
         assertNotNull(cookie, "Jwt cookie was not returned by login endpoint");
 
         String jsonResponse = mockMvc.perform(
@@ -165,29 +137,14 @@ public class AuthLoginIntegrationTest extends BaseIntegrationTest {
 
     @Test 
     public void shouldLogoutSuccessfully_andClearJwtCookie() throws Exception {
-        createAndSaveUserToDb();
-
-        String requestBody = """
-            {
-                "identifier": "johndoe",
-                "password": "password"
-            }
-                """;
-
-        MvcResult result = mockMvc.perform(
-                post("/api/v1/auth/login")
-                    .contentType("application/json")
-                    .content(requestBody)   
-        )
-                .andExpect(status().isOk())
-                .andReturn();
+        TestUserHelper.createAndSaveUserToDb(passwordEncoder, userRepository);
 
         // jwtCookie depends on cookie Naming
-        Cookie cookie = result.getResponse().getCookie("jwt");
+        Cookie cookie = TestUserHelper.getJwtCookieForUser(mockMvc);
         assertNotNull(cookie, "Jwt cookie was not returned by login endpoint");
 
         
-        result = mockMvc.perform(
+        MvcResult result = mockMvc.perform(
                 post("/api/v1/auth/logout")
                     .cookie(cookie)
         )

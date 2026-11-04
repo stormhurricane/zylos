@@ -1,8 +1,6 @@
 package com.zylos.backend.core.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
-
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -80,7 +78,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleNotFoundException(Exception e){
+    public ResponseEntity<ErrorResponse> handleNotFoundException(Exception e) {
         ErrorResponse response = new ErrorResponse(
                 HttpStatus.NOT_FOUND.value(),
                 e.getMessage(),
