@@ -43,4 +43,14 @@ export const LoginBody = zod.object({
 export const LoginResponse = zod.unknown()
 
 
+export const GetPublicProfileParams = zod.object({
+  "id": zod.uuid()
+})
+
+export const GetPublicProfileResponse = zod.unknown()
+
+
+export const GetPrivateProfileResponse = zod.unknown()
+
+
 export const GetCurrentUserResponse = zod.unknown()
