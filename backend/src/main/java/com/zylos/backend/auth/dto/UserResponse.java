@@ -7,5 +7,6 @@ public record UserResponse(
         UUID id,
         String username,
         String email,
+        String avaterUrl,
         Set<String> roles
 ) {}

@@ -23,7 +23,8 @@ public class UserService {
             user.getFirstName(),
             user.getLastName(),
             user.getUsername(),
-            user.getEmail()
+            user.getEmail(),
+            user.getAvatarUrl()
         );
     }
 
@@ -34,7 +35,8 @@ public class UserService {
             user.getId(),
             user.getFirstName(),
             user.getLastName(),
-            user.getUsername()
+            user.getUsername(),
+            user.getAvatarUrl()
         );
     }
 

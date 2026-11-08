@@ -16,6 +16,7 @@ public class CustomUserDetails implements UserDetails {
     private final String username;
     private final String email;
     private final String password;
+    private final String avatarUrl;
     private final Set<String> roles;
     private final Collection<? extends GrantedAuthority> authorities;
 
@@ -24,6 +25,7 @@ public class CustomUserDetails implements UserDetails {
         this.username = user.getUsername();
         this.email = user.getEmail();
         this.password = user.getPassword();
+        this.avatarUrl = user.getAvatarUrl();
 
         this.roles = Set.of(user.getRole().name());
 

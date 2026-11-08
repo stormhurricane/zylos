@@ -122,6 +122,7 @@ export interface components {
             id?: string;
             username?: string;
             email?: string;
+            avaterUrl?: string;
             roles?: string[];
         };
         UserPublicResponse: {
@@ -130,6 +131,7 @@ export interface components {
             firstName?: string;
             lastName?: string;
             username?: string;
+            avatarUrl?: string;
         };
         UserPrivateResponse: {
             /** Format: uuid */
@@ -138,6 +140,7 @@ export interface components {
             lastName?: string;
             username?: string;
             email?: string;
+            avatarUrl?: string;
         };
         ErrorResponse: {
             /**

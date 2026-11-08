@@ -6,5 +6,6 @@ public record UserPublicResponse(
         UUID id,
         String firstName,
         String lastName,
-        String username
+        String username,
+        String avatarUrl
 ) {}

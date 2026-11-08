@@ -7,5 +7,6 @@ public record UserPrivateResponse(
         String firstName,
         String lastName,
         String username,
-        String email
+        String email,
+        String avatarUrl
 ) {}

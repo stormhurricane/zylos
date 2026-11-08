@@ -79,6 +79,7 @@ public class AuthService {
                 userDetails.getId(),
                 userDetails.getUsername(),
                 userDetails.getEmail(),
+                userDetails.getAvatarUrl(),
                 userDetails.getRoles()
         );
         return new AuthResult(
