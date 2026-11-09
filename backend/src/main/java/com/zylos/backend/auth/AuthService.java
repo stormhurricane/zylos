@@ -78,6 +78,7 @@ public class AuthService {
         UserResponse userResponse = new UserResponse(
                 userDetails.getId(),
                 userDetails.getUsername(),
+                userDetails.getFirstName() + " " + userDetails.getLastName(),
                 userDetails.getEmail(),
                 userDetails.getAvatarUrl(),
                 userDetails.getRoles()

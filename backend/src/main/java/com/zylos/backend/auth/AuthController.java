@@ -57,6 +57,7 @@ public class AuthController {
         return ResponseEntity.ok(new UserResponse(
             userDetails.getId(),
             userDetails.getUsername(),
+            userDetails.getFirstName() + " " + userDetails.getLastName(),
             userDetails.getEmail(),
             userDetails.getAvatarUrl(),
             userDetails.getRoles()

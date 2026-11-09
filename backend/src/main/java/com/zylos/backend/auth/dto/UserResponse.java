@@ -6,6 +6,7 @@ import java.util.UUID;
 public record UserResponse(
         UUID id,
         String username,
+        String name,
         String email,
         String avaterUrl,
         Set<String> roles

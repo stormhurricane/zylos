@@ -121,6 +121,7 @@ export interface components {
             /** Format: uuid */
             id?: string;
             username?: string;
+            name?: string;
             email?: string;
             avaterUrl?: string;
             roles?: string[];

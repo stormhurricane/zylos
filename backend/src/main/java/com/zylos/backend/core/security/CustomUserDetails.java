@@ -14,6 +14,8 @@ public class CustomUserDetails implements UserDetails {
 
     private final UUID id;
     private final String username;
+    private final String firstName;
+    private final String lastName;
     private final String email;
     private final String password;
     private final String avatarUrl;
@@ -26,6 +28,8 @@ public class CustomUserDetails implements UserDetails {
         this.email = user.getEmail();
         this.password = user.getPassword();
         this.avatarUrl = user.getAvatarUrl();
+        this.firstName = user.getFirstName();
+        this.lastName = user.getLastName();
 
         this.roles = Set.of(user.getRole().name());
 
