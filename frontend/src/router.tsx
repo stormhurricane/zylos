@@ -3,8 +3,9 @@ import { Login } from './auth/components/Login';
 import { Register } from './auth/components/Register';
 import { ProtectedRoute } from './auth/guards/ProtectedRoute';
 import { Dashboard } from './features/dashboard/pages/Dashboard';
-import { AuthLayout } from './layouts/AuthLayout';
 import { AppLayout } from './layouts/AppLayout';
+import { AuthLayout } from './layouts/AuthLayout';
+import { NotFoundPage } from './layouts/pages/NotFoundPage';
 
 const router = createBrowserRouter([
     { 
@@ -29,7 +30,8 @@ const router = createBrowserRouter([
                         ]
                     },
                 ]
-            }
+            },
+            { path: "*", element: <NotFoundPage /> }
         ]
     }
 ]);
