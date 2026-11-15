@@ -1,9 +1,10 @@
 import { Link, NavLink } from 'react-router-dom';
 import logo from '../../assets/logo_round.webp'; 
-// import { useAuth } from '../../auth/hooks/useAuth';
+import { ProfilePicture } from './ProfilePicture';
+import { useAuth } from '../../auth/hooks/useAuth';
 
 export const Header = () => {
-    // const { user, logout } = useAuth();
+    const { user } = useAuth();
     return (
         <header className="sticky top-0 z-40 w-full border-b border-border-subtle bg-surface/80 backdrop-blur-md">
             <div className="flex h-16 items-center justify-between px-6 max-w-7xl mx-auto">                
@@ -27,6 +28,20 @@ export const Header = () => {
                         }
                     >
                         Dashboard
+                    </NavLink>
+
+                    <NavLink
+                        to="/profile"
+                        className= {({ isActive }) => 
+                            `text-sm font-medium transition-colors ${
+                                isActive ? 'text-brand-primary font-semibold' : 'text-content-secondary hover:text-content-primary'
+                            }`
+                        }
+                    >
+                        <ProfilePicture 
+                            avatarUrl={user?.avaterUrl}
+                            name={`${user?.name}`}
+                        />
                     </NavLink>
 
                     

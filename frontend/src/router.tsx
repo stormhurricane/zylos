@@ -6,6 +6,8 @@ import { Dashboard } from './features/dashboard/pages/Dashboard';
 import { AppLayout } from './layouts/AppLayout';
 import { AuthLayout } from './layouts/AuthLayout';
 import { NotFoundPage } from './layouts/pages/NotFoundPage';
+import { MyProfilePage } from './features/user/views/MyProfilePage';
+import { PublicProfilePage } from './features/user/views/PublicProfilePage';
 
 const router = createBrowserRouter([
     { 
@@ -26,7 +28,9 @@ const router = createBrowserRouter([
                     {
                         element: <AppLayout/>,
                         children: [
-                            { path: "home", element: <Dashboard/>}
+                            { path: "home", element: <Dashboard/>},
+                            { path: "profile", element: <MyProfilePage/>},
+                            { path: "profile/:userId", element: <PublicProfilePage/>}
                         ]
                     },
                 ]
