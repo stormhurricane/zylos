@@ -1,33 +1,22 @@
 import { PublicProfileComponent } from "../components/PublicProfileComponent";
 import { userApi } from "../api/userApi";
-import { useEffect, useState } from "react";
-import type { UserPrivateResponse } from "../../../types";
 import { NavLink } from "react-router-dom";
 import { LoadingSpinner } from "../../../layouts/components/LoadingSpinner";
 import { ErrorMessage } from "../../../layouts/components/ErrorMessage";
+import { useQuery } from "@tanstack/react-query";
 
 export const MyProfilePage = () => {
-    const [userData, setUserData] = useState<UserPrivateResponse | null>(null);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
-    const [error, setError] = useState(false);
 
-    useEffect(() => {
-        userApi.getPrivateProfile()
-        .then(data => {
-            setUserData(data);
-            setIsLoading(false);
-        })
-        .catch(err => {
-            setError(true);
-            setIsLoading(false);
-        });
-    }, []);
+    const { data: userData, isLoading, isError } = useQuery({
+        queryKey: ["privateProfile"],
+        queryFn: () => userApi.getPrivateProfile()
+    })
 
     if (isLoading) {
         return <LoadingSpinner/>;
     }
 
-    if(error || !userData) {
+    if(isError || !userData) {
         return <ErrorMessage title="Profile not found" message={`User data cannot be loaded.`} />;
     }
     return (

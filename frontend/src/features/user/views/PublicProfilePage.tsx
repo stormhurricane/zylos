@@ -1,45 +1,27 @@
 import { NavLink, useParams } from "react-router-dom";
 import { PublicProfileComponent } from "../components/PublicProfileComponent";
 import { userApi } from "../api/userApi";
-import { useEffect, useState } from "react";
-import { type UserPublicResponse } from "../../../types";
 import { useAuth } from "../../../auth/hooks/useAuth";
 import { LoadingSpinner } from "../../../layouts/components/LoadingSpinner";
 import { ErrorMessage } from "../../../layouts/components/ErrorMessage";
+import { useQuery } from "@tanstack/react-query";
 
 export const PublicProfilePage = () => {
     const { userId } = useParams<{ userId: string }>();
 
     const { user } = useAuth();
-    const [userData, setUserData] = useState<UserPublicResponse | null>(null);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
-    const [error, setError] = useState(false);
 
-    useEffect(() => {
-        if(!userId) {
-            setError(true);
-            setIsLoading(false);
-            return;
-        }
-
-        setIsLoading(true);
-        setError(false);
-
-        userApi.getPublicProfile(userId as string)
-        .then(data => {
-            setUserData(data)
-            setIsLoading(false);
-        }).catch(err => {
-            setError(true);
-            setIsLoading(false);
-        }); 
-    }, [userId]);
+    const { data: userData, isLoading, isError } = useQuery({
+        queryKey: ["publicProfile", userId],
+        queryFn: () => userApi.getPublicProfile(userId as string),
+        enabled: !!userId
+    });
 
     if (isLoading) {
         return <LoadingSpinner/>;
     }
 
-    if(error || !userData) {
+    if(isError || !userData) {
         return <ErrorMessage title="Profile not found" message={`User with ID ${userId} does not exist.`} />;
     }
 
