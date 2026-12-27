@@ -36,6 +36,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 String username = jwtUtils.getUsernameFromJwtToken(jwt);
 
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+                // TODO: status noch nicht implementiert. Prüfen, ob User enabled ist,
+                // sonst gilt ein vor Ablehnung ausgestelltes Token bis Ablauf weiter.
 
                 UsernamePasswordAuthenticationToken authentication = 
                         new UsernamePasswordAuthenticationToken(
