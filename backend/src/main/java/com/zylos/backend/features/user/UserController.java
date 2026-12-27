@@ -25,7 +25,7 @@ public class UserController {
     public ResponseEntity<UserPrivateResponse> getPrivateProfile(
             @AuthenticationPrincipal CustomUserDetails customUserDetails) {
         UUID id = customUserDetails.getId();
-        log.info("Loading private profile for %s", id);
+        log.info("Loading private profile for {}", id);
         UserPrivateResponse profile = userService.getPrivateProfile(id);
         return ResponseEntity.ok(profile);
     }
