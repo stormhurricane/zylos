@@ -28,7 +28,7 @@ public class AuthController {
 
     @PostMapping ("/register")
     public ResponseEntity<Void> register(@Valid @RequestBody RegisterRequest request) {
-        log.debug("Registering user: {}", request);
+        log.debug("Registering user: {}", request.username());
         authService.register(request);
         return ResponseEntity.noContent().build(); // 204 instead of 201, because no URI returns
     }
