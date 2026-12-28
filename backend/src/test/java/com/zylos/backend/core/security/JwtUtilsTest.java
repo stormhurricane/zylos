@@ -25,7 +25,7 @@ public class JwtUtilsTest {
 
     @BeforeEach 
     public void setup() {
-        this.jwtUtils = new JwtUtils(jwtSecret, jwtExpirationMs, jwtTokenName);  
+        this.jwtUtils = new JwtUtils(jwtSecret, jwtExpirationMs, jwtTokenName, false);  
     }
 
     private User createUser() {
@@ -86,7 +86,8 @@ public class JwtUtilsTest {
         JwtUtils differenJwtUtils = new JwtUtils(
                 "einAndererSehrLangerUndSichererGeheimerSchluesselMitMindestens32Zeichen", 
                 jwtExpirationMs, 
-                jwtTokenName
+                jwtTokenName,
+                false
         );
         User user = createUser();
 
@@ -100,7 +101,7 @@ public class JwtUtilsTest {
 
     @Test
     public void shouldReturnFalse_whenTokenIsExpired() throws InterruptedException {
-        JwtUtils localJwtUtils = new JwtUtils(jwtSecret, 1, jwtTokenName);
+        JwtUtils localJwtUtils = new JwtUtils(jwtSecret, 1, jwtTokenName, false);
 
         User user = createUser();
 

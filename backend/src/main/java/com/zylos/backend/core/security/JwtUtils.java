@@ -19,16 +19,17 @@ public class JwtUtils {
     private String jwtSecret;
     private long jwtExpirationMs; 
     private String jwtTokenName;
+    private boolean cookieSecure;
 
     public JwtUtils(
-            @Value("${app.jwt.secret:"
-                    + "einSehrLangerUndSichererGeheimerSchluesselMitMindestens32Zeichen}") 
-            String jwtSecret, 
-            @Value("${app.jwt.expiration-ms:86400000}") long jwtExpirationMs, 
-            @Value("${app.jwt.cookie-name:jwt}") String jwtTokenName) {
+            @Value("${app.jwt.secret}") String jwtSecret, 
+            @Value("${app.jwt.expiration-ms}") long jwtExpirationMs, 
+            @Value("${app.jwt.cookie-name}") String jwtTokenName,
+            @Value("${app.jwt.cookie-secure}") boolean cookieSecure) {
         this.jwtSecret = jwtSecret;
         this.jwtExpirationMs = jwtExpirationMs;
         this.jwtTokenName = jwtTokenName;
+        this.cookieSecure = cookieSecure;
     }
 
     private SecretKey getSigningKey() {
@@ -54,7 +55,7 @@ public class JwtUtils {
             .path("/")
             .maxAge(jwtExpirationMs / 1000)
             .httpOnly(true)
-            .secure(false) // unsure if HTTPS
+            .secure(cookieSecure)
             .sameSite("lax")
             .build();
     }
