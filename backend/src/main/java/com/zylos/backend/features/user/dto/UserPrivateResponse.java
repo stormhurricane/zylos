@@ -1,5 +1,6 @@
 package com.zylos.backend.features.user.dto;
 
+import java.util.Set;
 import java.util.UUID;
 
 public record UserPrivateResponse(
@@ -8,5 +9,6 @@ public record UserPrivateResponse(
         String lastName,
         String username,
         String email,
-        String avatarUrl
+        String avatarUrl,
+        Set<String> roles
 ) {}

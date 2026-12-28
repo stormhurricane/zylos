@@ -3,16 +3,13 @@ package com.zylos.backend.auth;
 import com.zylos.backend.auth.dto.AuthResult;
 import com.zylos.backend.auth.dto.LoginRequest;
 import com.zylos.backend.auth.dto.RegisterRequest;
-import com.zylos.backend.auth.dto.UserResponse;
-import com.zylos.backend.core.security.CustomUserDetails;
+import com.zylos.backend.features.user.dto.UserPrivateResponse;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -34,12 +31,12 @@ public class AuthController {
     }
 
     @PostMapping ("/login")
-    public ResponseEntity<UserResponse> login(@Valid @RequestBody LoginRequest request) {
+    public ResponseEntity<UserPrivateResponse> login(@Valid @RequestBody LoginRequest request) {
         AuthResult authResult = authService.login(request);
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, authResult.cookie().toString())
-                .body(authResult.userresponse());
+                .body(authResult.user());
     }
 
     @PostMapping ("/logout")
@@ -50,18 +47,4 @@ public class AuthController {
                 .header(HttpHeaders.SET_COOKIE, cleanCookie.toString())
                 .build();
     }
-
-    @GetMapping ("/me")
-    public ResponseEntity<UserResponse> 
-            getCurrentUser(@AuthenticationPrincipal CustomUserDetails userDetails) {
-        return ResponseEntity.ok(new UserResponse(
-            userDetails.getId(),
-            userDetails.getUsername(),
-            userDetails.getFirstName() + " " + userDetails.getLastName(),
-            userDetails.getEmail(),
-            userDetails.getAvatarUrl(),
-            userDetails.getRoles()
-        ));
-    }
-    
 }

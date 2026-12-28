@@ -3,7 +3,6 @@ package com.zylos.backend.auth;
 import com.zylos.backend.auth.dto.AuthResult;
 import com.zylos.backend.auth.dto.LoginRequest;
 import com.zylos.backend.auth.dto.RegisterRequest;
-import com.zylos.backend.auth.dto.UserResponse;
 import com.zylos.backend.core.security.CustomUserDetails;
 import com.zylos.backend.core.security.JwtUtils;
 import com.zylos.backend.features.user.UserRepository;
@@ -75,18 +74,16 @@ public class AuthService {
         CustomUserDetails userDetails = (CustomUserDetails) auth.getPrincipal();
 
         ResponseCookie cookie = jwtUtils.generateJwtCookie(userDetails);
-        UserResponse userResponse = new UserResponse(
+        UserPrivateResponse user = new UserPrivateResponse(
                 userDetails.getId(),
+                userDetails.getFirstName(),
+                userDetails.getLastName(),
                 userDetails.getUsername(),
-                userDetails.getFirstName() + " " + userDetails.getLastName(),
                 userDetails.getEmail(),
                 userDetails.getAvatarUrl(),
                 userDetails.getRoles()
         );
-        return new AuthResult(
-            cookie,
-            userResponse
-        );
+        return new AuthResult(cookie, user);
     }
 
     public ResponseCookie logout() {
