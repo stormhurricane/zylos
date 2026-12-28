@@ -5,13 +5,15 @@ import com.zylos.backend.auth.dto.LoginRequest;
 import com.zylos.backend.auth.dto.RegisterRequest;
 import com.zylos.backend.core.security.CustomUserDetails;
 import com.zylos.backend.core.security.JwtUtils;
-import com.zylos.backend.features.user.UserRepository;
+import com.zylos.backend.features.user.UserService;
+import com.zylos.backend.features.user.dto.UserPrivateResponse;
 import com.zylos.backend.features.user.entity.User;
-import com.zylos.backend.features.user.excption.UserAlreadyExistsException;
+import com.zylos.backend.features.user.exception.UserAlreadyExistsException;
 import jakarta.transaction.Transactional;
 import java.util.HashMap;
 import java.util.Map;
 import lombok.AllArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseCookie;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -23,44 +25,45 @@ import org.springframework.stereotype.Service;
 @AllArgsConstructor  
 public class AuthService {
 
-    private final UserRepository userRepository;
+    private final UserService userService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JwtUtils jwtUtils;
 
     @Transactional 
     public void register(RegisterRequest request) {
-        boolean emailAlreadyTaken = userRepository.existsByEmail(request.email());
-        boolean userNameAlreadyTaken = userRepository.existsByUsername(request.username());
-
         Map<String, String> errors = new HashMap<>();
-        if (emailAlreadyTaken) {
+        if (userService.emailExists(request.email())) {
             errors.put("email", "Email is already in use.");
         }
-        if (userNameAlreadyTaken) {
+        if (userService.usernameExists(request.username())) {
             errors.put("username", "Username is already in use.");
         }
-
         if (!errors.isEmpty()) {
             throw new UserAlreadyExistsException(
                 errors, 
                 "Registration failed due to conflicting user data."
             );
         }
-        
-
-        String encodedPassword = passwordEncoder.encode(request.password());
 
         User user = User.create(
                 request.firstName(), 
                 request.lastName(), 
                 request.email(), 
                 request.username(), 
-                encodedPassword, 
+                passwordEncoder.encode(request.password()), 
                 request.role()
         );
 
-        userRepository.save(user);
+        // Race: between check & save another request can save the entry
+        try {
+            userService.save(user);
+        } catch (DataIntegrityViolationException e) {
+            throw new UserAlreadyExistsException(
+                Map.of(), 
+                "Registration failed due to conflicting user data."
+            );
+        }
     }
 
     public AuthResult login(LoginRequest loginData) {
