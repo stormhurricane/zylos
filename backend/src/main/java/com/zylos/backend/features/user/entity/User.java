@@ -15,15 +15,13 @@ import java.util.UUID;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
 @Table(name = "users") 
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@Getter 
-@Setter
+@Getter
 public class User {
 
     @Id 
@@ -88,5 +86,13 @@ public class User {
                 (role == SystemRole.TEACHER) ? UserStatus.PENDING : UserStatus.APPROVED;
         return new User(firstName, lastName, email, username, password, role, initialStatus);
     }
-    
+
+    public void approve() {
+        this.status = UserStatus.APPROVED;
+    }
+
+    public void reject() {
+        this.status = UserStatus.REJECTED;
+    }
+
 }
