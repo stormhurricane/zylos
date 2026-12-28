@@ -10,7 +10,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.zylos.backend.features.user.SystemRole;
 import com.zylos.backend.features.user.entity.User;
 import jakarta.servlet.http.Cookie;
-import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseCookie;
@@ -38,7 +37,6 @@ public class JwtUtilsTest {
                 "password",
                 SystemRole.TEACHER
         );
-        user.setId(new UUID(0, 1));
 
         return user;
     }
