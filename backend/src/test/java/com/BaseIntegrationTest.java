@@ -6,7 +6,10 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.testcontainers.containers.PostgreSQLContainer;
 import tools.jackson.databind.ObjectMapper;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "app.jwt.secret=test-secret-nur-fuer-tests-mind-32-zeichen-lang",
+        "app.jwt.cookie-secure=false"
+})
 public abstract class BaseIntegrationTest {
 
     @Autowired
