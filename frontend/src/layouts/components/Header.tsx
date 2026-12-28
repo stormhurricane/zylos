@@ -39,8 +39,8 @@ export const Header = () => {
                         }
                     >
                         <ProfilePicture 
-                            avatarUrl={user?.avaterUrl}
-                            name={`${user?.name}`}
+                            avatarUrl={user?.avatarUrl}
+                            name={`${user?.firstName} ${user?.lastName}`}
                         />
                     </NavLink>
 

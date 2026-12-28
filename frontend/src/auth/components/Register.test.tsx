@@ -54,7 +54,7 @@ const renderRegister = () => {
 
 const mockNotLoggedIn = () => {
     server.use(
-        http.get('**/api/v1/auth/me',
+        http.get('**/api/v1/users/me',
             () => {
                 const errorResponse: ErrorResponse = {
                     status: 401,

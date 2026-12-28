@@ -8,7 +8,7 @@ import { AuthProvider } from "../context/AuthProvider";
 import { toast } from 'sonner';
 import { server } from "../../test/setup";
 import { http, HttpResponse } from "msw";
-import { type UserResponse, type ErrorResponse } from "../../types";
+import { type CurrentUser, type ErrorResponse } from "../../types";
 
 
 vi.mock('sonner', () => ({
@@ -55,7 +55,7 @@ beforeEach(() => {
 
 const mockNotLoggedIn = () => {
     server.use(
-        http.get('**/api/v1/auth/me',
+        http.get('**/api/v1/users/me',
             () => {
                 const errorResponse: ErrorResponse = {
                     status: 401,
@@ -128,7 +128,7 @@ describe("Login Component", () => {
             server.use(
                 http.post("**/api/v1/auth/login", async () => {
                     await submitPromise;
-                    const userResponse: UserResponse = {
+                    const userResponse: CurrentUser = {
                         id: "uniqID",
                         username: "testUser",
                         email: "test@example.com",

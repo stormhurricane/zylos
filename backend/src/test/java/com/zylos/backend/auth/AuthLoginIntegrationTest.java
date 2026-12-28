@@ -8,9 +8,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.BaseIntegrationTest;
 import com.zylos.backend.TestUserHelper;
-import com.zylos.backend.auth.dto.UserResponse;
 import com.zylos.backend.core.exception.ErrorResponse;
 import com.zylos.backend.features.user.UserRepository;
+import com.zylos.backend.features.user.dto.UserPrivateResponse;
 import com.zylos.backend.features.user.entity.User;
 import jakarta.servlet.http.Cookie;
 import org.assertj.core.api.SoftAssertions;
@@ -58,7 +58,7 @@ public class AuthLoginIntegrationTest extends BaseIntegrationTest {
                 .getResponse()
                 .getContentAsString();
         
-        UserResponse userResponse = objectMapper.readValue(responseJson, UserResponse.class);
+        UserPrivateResponse userResponse = objectMapper.readValue(responseJson, UserPrivateResponse.class);
 
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(userResponse.id()).isNotNull();
@@ -94,7 +94,7 @@ public class AuthLoginIntegrationTest extends BaseIntegrationTest {
     }
 
     @Test 
-    public void shouldAccessProtectedEndpointMe_whenJwtCookieIsProvided() throws Exception {
+    public void shouldAccessProtectedEndpointUsersMe_whenJwtCookieIsProvided() throws Exception {
         User user = TestUserHelper.createAndSaveUserToDb(passwordEncoder, userRepository);
 
         // jwtCookie depends on cookie Naming
@@ -102,7 +102,7 @@ public class AuthLoginIntegrationTest extends BaseIntegrationTest {
         assertNotNull(cookie, "Jwt cookie was not returned by login endpoint");
 
         String jsonResponse = mockMvc.perform(
-                get("/api/v1/auth/me")
+                get("/api/v1/users/me")
                     .cookie(cookie)   
         )
                 .andExpect(status().isOk())
@@ -110,7 +110,7 @@ public class AuthLoginIntegrationTest extends BaseIntegrationTest {
                 .getResponse()
                 .getContentAsString();
 
-        UserResponse userResponse = objectMapper.readValue(jsonResponse, UserResponse.class);
+        UserPrivateResponse userResponse = objectMapper.readValue(jsonResponse, UserPrivateResponse.class);
 
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(userResponse.id()).isNotNull();
@@ -121,9 +121,9 @@ public class AuthLoginIntegrationTest extends BaseIntegrationTest {
     }
 
     @Test 
-    public void shouldReturnUnauthorized_whenAccessingMeWithoutCookie() throws Exception {
+    public void shouldReturnUnauthorized_whenAccessingUsersMeWithoutCookie() throws Exception {
         String responseJson = mockMvc.perform(
-                get("/api/v1/auth/me")
+                get("/api/v1/users/me")
             )
                 .andExpect(status().isUnauthorized())
                 .andReturn()

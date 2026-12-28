@@ -2,7 +2,8 @@ import { type components } from "./api.types";
 
 export type RegisterRequest = components['schemas']['RegisterRequest'];
 export type LoginRequest = components['schemas']['LoginRequest'];
-export type UserResponse = components['schemas']['UserResponse'];
+// Current User (Login + /users/me), incl. roles
+export type CurrentUser = components['schemas']['UserPrivateResponse'];
 
 export const UserRole = {
   STUDENT: 'STUDENT',

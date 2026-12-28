@@ -1,6 +1,7 @@
-import { type LoginRequest, type UserResponse } from "../../types";
+import { type LoginRequest, type CurrentUser } from "../../types";
 import { useState, useEffect, type ReactNode } from "react";
 import { authApi } from "../api/authApi";
+import { userApi } from "../../features/user/api/userApi";
 import { toast } from "sonner";
 import { AuthContext } from "./AuthContext";
 
@@ -10,14 +11,14 @@ interface AuthProviderProps {
 
 
 export const AuthProvider = ({children} : AuthProviderProps) => {
-    const [user, setUser] = useState<UserResponse | null>(null);
+    const [user, setUser] = useState<CurrentUser | null>(null);
 
     const [isLoading, setIsLoading] = useState<boolean>(true);
 
     useEffect(() => {
         const initializeAuth = async () => {
             try {
-                const userData = await authApi.getMe();
+                const userData = await userApi.getPrivateProfile();
                 setUser(userData);
             } catch {
                 setUser(null);

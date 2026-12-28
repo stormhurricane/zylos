@@ -1,8 +1,8 @@
-import { type LoginRequest, type UserResponse } from "../../types";
+import { type LoginRequest, type CurrentUser } from "../../types";
 import { createContext } from "react";
 
 export interface AuthContextType {
-    user: UserResponse | null,
+    user: CurrentUser | null,
     isLoading: boolean,
     login: (credentials: LoginRequest) => Promise<void>,
     logout: () => Promise<void>

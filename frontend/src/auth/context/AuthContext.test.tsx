@@ -23,7 +23,7 @@ describe("AuthContext Test", () => {
 
     it("sets user to 'null' when '/me' returns 401", async () => {
         server.use(
-            http.get('**/api/v1/auth/me', () => {
+            http.get('**/api/v1/users/me', () => {
                 const response: ErrorResponse = {
                     status: 401,
                     message: "Invalid login data or expired token",
