@@ -1,0 +1,5 @@
+# Only for local dev, not for prod use
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-nicht-fuer-prod-verwenden-mind-32-zeichen}
+    cookie-secure: false
