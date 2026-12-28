@@ -1,4 +1,4 @@
-package com.zylos.backend.features.user.excption;
+package com.zylos.backend.features.user.exception;
 
 import com.zylos.backend.core.exception.NotFoundException;
 
