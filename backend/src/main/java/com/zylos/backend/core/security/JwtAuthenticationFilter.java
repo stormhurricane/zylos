@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -36,8 +37,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 String username = jwtUtils.getUsernameFromJwtToken(jwt);
 
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-                // TODO: status noch nicht implementiert. Prüfen, ob User enabled ist,
-                // sonst gilt ein vor Ablehnung ausgestelltes Token bis Ablauf weiter.
+                // TODO: status not implemented yet. Check that the user is enabled,
+                // otherwise a token issued before rejection stays valid until expiry.
 
                 UsernamePasswordAuthenticationToken authentication = 
                         new UsernamePasswordAuthenticationToken(
@@ -47,8 +48,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
-        } catch (Exception e) {
-            log.error("User Authentication failed: " + e);
+        } catch (UsernameNotFoundException e) {
+            // Token is valid but the user no longer exists: continue as anonymous
+            log.debug("Token for unknown user: {}", e.getMessage());
         }
 
         filterChain.doFilter(request, response);

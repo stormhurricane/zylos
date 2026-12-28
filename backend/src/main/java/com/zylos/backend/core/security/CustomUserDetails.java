@@ -53,8 +53,8 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        // TODO: status noch nicht implementiert. Status aus User übernehmen und
-        // return status == UserStatus.APPROVED; (Login prüft das automatisch)
+        // TODO: status not implemented yet. Take status from User and
+        // return status == UserStatus.APPROVED; (login checks this automatically)
         return true;
     }
     

@@ -3,8 +3,10 @@ package com.zylos.backend.core.security;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -93,16 +95,17 @@ public class JwtAuthenticationFilterTest {
     }
 
     @Test 
-    public void shouldNotSetAuthWhenExceptionIsThrown() throws ServletException, IOException {
+    public void shouldPropagateUnexpectedException() throws ServletException, IOException {
         String brokenString = "malformed.jwt.token";
         when(jwtUtils.getJwtFromCookie(request)).thenReturn(brokenString);
         when(jwtUtils.validateJwtToken(brokenString))
-                .thenThrow(new RuntimeException("Token pasring error"));
+                .thenThrow(new RuntimeException("Token parsing error"));
 
-        jwtAuthenticationFilter.doFilterInternal(request, response, filterChain);
+        assertThrows(RuntimeException.class,
+                () -> jwtAuthenticationFilter.doFilterInternal(request, response, filterChain));
 
         assertNull(SecurityContextHolder.getContext().getAuthentication());
-        verify(filterChain).doFilter(request, response);
+        verify(filterChain, never()).doFilter(request, response);
     }
 
     @Test 
