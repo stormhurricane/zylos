@@ -28,10 +28,7 @@ public class UserService {
     }
 
     public UserPrivateResponse getPrivateProfile(UUID userId) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new UserNotFoundException("User not found with id: " + userId));
-
-        return toPrivateResponse(user);
+        return toPrivateResponse(findOrThrow(userId));
     }
 
     public UserPrivateResponse toPrivateResponse(User user) {
@@ -47,8 +44,7 @@ public class UserService {
     }
 
     public UserPublicResponse getPublicProfile(UUID userId) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new UserNotFoundException("User not found with id: " + userId));
+        User user = findOrThrow(userId);
         return new UserPublicResponse(
             user.getId(),
             user.getFirstName(),
@@ -56,6 +52,11 @@ public class UserService {
             user.getUsername(),
             user.getAvatarUrl()
         );
+    }
+
+    private User findOrThrow(UUID userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new UserNotFoundException("User not found with id: " + userId));
     }
 
 }
