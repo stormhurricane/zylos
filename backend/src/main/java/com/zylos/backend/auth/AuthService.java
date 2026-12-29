@@ -25,6 +25,9 @@ import org.springframework.stereotype.Service;
 @AllArgsConstructor  
 public class AuthService {
 
+    private static final String REGISTRATION_CONFLICT_MESSAGE =
+            "Registration failed due to conflicting user data.";
+
     private final UserService userService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
@@ -40,10 +43,7 @@ public class AuthService {
             errors.put("username", "Username is already in use.");
         }
         if (!errors.isEmpty()) {
-            throw new UserAlreadyExistsException(
-                errors, 
-                "Registration failed due to conflicting user data."
-            );
+            throw new UserAlreadyExistsException(errors, REGISTRATION_CONFLICT_MESSAGE);
         }
 
         User user = User.create(
@@ -59,10 +59,7 @@ public class AuthService {
         try {
             userService.save(user);
         } catch (DataIntegrityViolationException e) {
-            throw new UserAlreadyExistsException(
-                Map.of(), 
-                "Registration failed due to conflicting user data."
-            );
+            throw new UserAlreadyExistsException(Map.of(), REGISTRATION_CONFLICT_MESSAGE);
         }
     }
 
