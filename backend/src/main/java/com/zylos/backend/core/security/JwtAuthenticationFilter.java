@@ -5,6 +5,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Optional;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -32,15 +33,17 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         
         try {
             String jwt = jwtUtils.getJwtFromCookie(request);
-    
-            if (jwt != null && jwtUtils.validateJwtToken(jwt)) {
-                String username = jwtUtils.getUsernameFromJwtToken(jwt);
 
-                UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+            Optional<String> username = jwt != null
+                    ? jwtUtils.extractUsername(jwt)
+                    : Optional.empty();
+
+            if (username.isPresent()) {
+                UserDetails userDetails = userDetailsService.loadUserByUsername(username.get());
                 // TODO: status not implemented yet. Check that the user is enabled,
                 // otherwise a token issued before rejection stays valid until expiry.
 
-                UsernamePasswordAuthenticationToken authentication = 
+                UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(
                             userDetails, null, userDetails.getAuthorities());
                 authentication.setDetails(

@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.zylos.backend.features.user.SystemRole;
 import com.zylos.backend.features.user.entity.User;
 import jakarta.servlet.http.Cookie;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseCookie;
@@ -53,16 +54,14 @@ public class JwtUtilsTest {
         assertNotNull(token);
         assertNotEquals(token, "");
 
-        assertTrue(jwtUtils.validateJwtToken(token));
-        assertEquals(jwtUtils.getUsernameFromJwtToken(token), "johndoe");
+        assertEquals(Optional.of("johndoe"), jwtUtils.extractUsername(token));
         // If we need more from the token, add more assertions
     }
 
     @Test
     public void shouldReturnFalse_whenTokenIsInvalid() {
         String invalidToken = "invalid.jwt.token";
-        boolean isValid = jwtUtils.validateJwtToken(invalidToken);
-        assertFalse(isValid);
+        assertTrue(jwtUtils.extractUsername(invalidToken).isEmpty());
     }
 
     @Test 
@@ -77,8 +76,7 @@ public class JwtUtilsTest {
         tokenParts[1] += "invalid";
         token = String.join(".", tokenParts);
         
-        boolean isValid = jwtUtils.validateJwtToken(token);
-        assertFalse(isValid);
+        assertTrue(jwtUtils.extractUsername(token).isEmpty());
     }
 
     @Test
@@ -96,7 +94,7 @@ public class JwtUtilsTest {
         ResponseCookie cookie = differenJwtUtils.generateJwtCookie(userDetails);
         String token = cookie.getValue();
 
-        assertFalse(jwtUtils.validateJwtToken(token));
+        assertTrue(jwtUtils.extractUsername(token).isEmpty());
     }
 
     @Test
@@ -111,9 +109,7 @@ public class JwtUtilsTest {
 
         Thread.sleep(10);
 
-        boolean isValid = localJwtUtils.validateJwtToken(token);
-
-        assertFalse(isValid);
+        assertTrue(localJwtUtils.extractUsername(token).isEmpty());
     }
 
     @Test

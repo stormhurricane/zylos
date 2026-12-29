@@ -16,6 +16,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -54,8 +55,7 @@ public class JwtAuthenticationFilterTest {
         String token = "valid.jwt.token";
         String username = "testuser";
         when(jwtUtils.getJwtFromCookie(request)).thenReturn(token);
-        when(jwtUtils.validateJwtToken(token)).thenReturn(true);
-        when(jwtUtils.getUsernameFromJwtToken(token)).thenReturn(username);
+        when(jwtUtils.extractUsername(token)).thenReturn(Optional.of(username));
 
         CustomUserDetails userDetails = mock(CustomUserDetails.class);
         doReturn(List.of(new SimpleGrantedAuthority("ROLE_STUDENT")))
@@ -76,7 +76,7 @@ public class JwtAuthenticationFilterTest {
     public void shouldNotSetAuthWhenTokenIsInvalid() throws ServletException, IOException {
         String invalidToken = "invalid.jwt.token";
         when(jwtUtils.getJwtFromCookie(request)).thenReturn(invalidToken);
-        when(jwtUtils.validateJwtToken(invalidToken)).thenReturn(false);
+        when(jwtUtils.extractUsername(invalidToken)).thenReturn(Optional.empty());
 
         jwtAuthenticationFilter.doFilterInternal(request, response, filterChain);
 
@@ -98,7 +98,7 @@ public class JwtAuthenticationFilterTest {
     public void shouldPropagateUnexpectedException() throws ServletException, IOException {
         String brokenString = "malformed.jwt.token";
         when(jwtUtils.getJwtFromCookie(request)).thenReturn(brokenString);
-        when(jwtUtils.validateJwtToken(brokenString))
+        when(jwtUtils.extractUsername(brokenString))
                 .thenThrow(new RuntimeException("Token parsing error"));
 
         assertThrows(RuntimeException.class,
@@ -113,8 +113,7 @@ public class JwtAuthenticationFilterTest {
         String token = "valid.jwt.token";
         String username = "testuser";
         when(jwtUtils.getJwtFromCookie(request)).thenReturn(token);
-        when(jwtUtils.validateJwtToken(token)).thenReturn(true);
-        when(jwtUtils.getUsernameFromJwtToken(token)).thenReturn(username);
+        when(jwtUtils.extractUsername(token)).thenReturn(Optional.of(username));
 
         when(userDetailsService.loadUserByUsername(username))
                 .thenThrow(new UsernameNotFoundException("User not found"));
