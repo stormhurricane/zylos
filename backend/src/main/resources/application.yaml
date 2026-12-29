@@ -1,6 +1,9 @@
 spring:
   application:
     name: backend
+  web:
+    locale: en
+    locale-resolver: fixed
   jpa:
     hibernate:
       ddl-auto: update
