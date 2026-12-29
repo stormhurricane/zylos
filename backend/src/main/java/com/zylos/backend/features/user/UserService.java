@@ -1,30 +1,59 @@
 package com.zylos.backend.features.user;
 
+import com.zylos.backend.features.user.dto.NewUser;
 import com.zylos.backend.features.user.dto.UserPrivateResponse;
 import com.zylos.backend.features.user.dto.UserPublicResponse;
 import com.zylos.backend.features.user.entity.User;
+import com.zylos.backend.features.user.exception.UserAlreadyExistsException;
 import com.zylos.backend.features.user.exception.UserNotFoundException;
+import jakarta.transaction.Transactional;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-@RequiredArgsConstructor  
+@RequiredArgsConstructor
 public class UserService {
-    
+
+    private static final String REGISTRATION_CONFLICT_MESSAGE =
+            "Registration failed due to conflicting user data.";
+
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public boolean emailExists(String email) {
-        return userRepository.existsByEmail(email);
-    }
+    @Transactional
+    public void register(NewUser newUser) {
+        Map<String, String> errors = new HashMap<>();
+        if (userRepository.existsByEmail(newUser.email())) {
+            errors.put("email", "Email is already in use.");
+        }
+        if (userRepository.existsByUsername(newUser.username())) {
+            errors.put("username", "Username is already in use.");
+        }
+        if (!errors.isEmpty()) {
+            throw new UserAlreadyExistsException(errors, REGISTRATION_CONFLICT_MESSAGE);
+        }
 
-    public boolean usernameExists(String username) {
-        return userRepository.existsByUsername(username);
-    }
+        User user = User.create(
+                newUser.firstName(),
+                newUser.lastName(),
+                newUser.email(),
+                newUser.username(),
+                passwordEncoder.encode(newUser.rawPassword()),
+                newUser.role()
+        );
 
-    public User save(User user) {
-        return userRepository.saveAndFlush(user);
+        // Race: between check & save another request can save the entry
+        try {
+            userRepository.saveAndFlush(user);
+        } catch (DataIntegrityViolationException e) {
+            throw new UserAlreadyExistsException(Map.of(), REGISTRATION_CONFLICT_MESSAGE);
+        }
     }
 
     public UserPrivateResponse getPrivateProfile(UUID userId) {
