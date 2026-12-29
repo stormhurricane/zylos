@@ -5,7 +5,7 @@ import com.zylos.backend.auth.dto.LoginRequest;
 import com.zylos.backend.auth.dto.RegisterRequest;
 import com.zylos.backend.features.user.dto.UserPrivateResponse;
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@AllArgsConstructor 
+@RequiredArgsConstructor 
 @Slf4j 
 @RestController 
 @RequestMapping ("api/v1/auth")

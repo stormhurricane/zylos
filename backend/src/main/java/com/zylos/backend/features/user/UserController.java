@@ -4,7 +4,7 @@ import com.zylos.backend.core.security.CustomUserDetails;
 import com.zylos.backend.features.user.dto.UserPrivateResponse;
 import com.zylos.backend.features.user.dto.UserPublicResponse;
 import java.util.UUID;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController  
-@AllArgsConstructor 
+@RequiredArgsConstructor 
 @Slf4j 
 @RequestMapping ("/api/v1/users")
 public class UserController {

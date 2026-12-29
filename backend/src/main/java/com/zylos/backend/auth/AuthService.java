@@ -12,7 +12,7 @@ import com.zylos.backend.features.user.exception.UserAlreadyExistsException;
 import jakarta.transaction.Transactional;
 import java.util.HashMap;
 import java.util.Map;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseCookie;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -22,7 +22,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-@AllArgsConstructor  
+@RequiredArgsConstructor  
 public class AuthService {
 
     private static final String REGISTRATION_CONFLICT_MESSAGE =

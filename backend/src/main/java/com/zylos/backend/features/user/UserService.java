@@ -6,11 +6,11 @@ import com.zylos.backend.features.user.entity.User;
 import com.zylos.backend.features.user.exception.UserNotFoundException;
 import java.util.Set;
 import java.util.UUID;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@AllArgsConstructor  
+@RequiredArgsConstructor  
 public class UserService {
     
     private final UserRepository userRepository;
