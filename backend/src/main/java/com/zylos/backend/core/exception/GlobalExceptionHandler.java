@@ -52,7 +52,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleNotFoundException(Exception e) {
+    public ResponseEntity<ErrorResponse> handleNotFoundException(NotFoundException e) {
         return buildResponse(HttpStatus.NOT_FOUND, e.getMessage(), null);
     }
 
