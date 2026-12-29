@@ -1,6 +1,6 @@
 package com.zylos.backend.core.security;
 
-import com.zylos.backend.features.user.entity.User;
+import com.zylos.backend.features.user.dto.UserCredentials;
 import java.util.Collection;
 import java.util.Set;
 import java.util.UUID;
@@ -22,18 +22,18 @@ public class CustomUserDetails implements UserDetails {
     private final Set<String> roles;
     private final Collection<? extends GrantedAuthority> authorities;
 
-    public CustomUserDetails(User user) {
-        this.id = user.getId();
-        this.username = user.getUsername();
-        this.email = user.getEmail();
-        this.password = user.getPassword();
-        this.avatarUrl = user.getAvatarUrl();
-        this.firstName = user.getFirstName();
-        this.lastName = user.getLastName();
+    public CustomUserDetails(UserCredentials credentials) {
+        this.id = credentials.id();
+        this.username = credentials.username();
+        this.email = credentials.email();
+        this.password = credentials.password();
+        this.avatarUrl = credentials.avatarUrl();
+        this.firstName = credentials.firstName();
+        this.lastName = credentials.lastName();
 
-        this.roles = Set.of(user.getRole().name());
+        this.roles = Set.of(credentials.role().name());
 
-        this.authorities = Set.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
+        this.authorities = Set.of(new SimpleGrantedAuthority("ROLE_" + credentials.role().name()));
     }
 
     @Override

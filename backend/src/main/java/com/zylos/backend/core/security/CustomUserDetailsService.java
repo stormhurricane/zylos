@@ -1,7 +1,7 @@
 package com.zylos.backend.core.security;
 
-import com.zylos.backend.features.user.UserRepository;
-import com.zylos.backend.features.user.entity.User;
+import com.zylos.backend.features.user.UserService;
+import com.zylos.backend.features.user.dto.UserCredentials;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -9,20 +9,20 @@ import org.springframework.stereotype.Service;
 
 
 
-@Service 
-@RequiredArgsConstructor 
+@Service
+@RequiredArgsConstructor
 public class CustomUserDetailsService implements UserDetailsService {
-    
-    private final UserRepository userRepository;
 
-    @Override 
+    private final UserService userService;
+
+    @Override
     public CustomUserDetails loadUserByUsername(String username) {
-        User user = userRepository.findByUsernameOrEmail(username, username)
-                .orElseThrow(() -> 
+        UserCredentials credentials = userService.findCredentials(username)
+                .orElseThrow(() ->
                 new UsernameNotFoundException("User not found with username: " + username)
         );
-    
-        return new CustomUserDetails(user);
+
+        return new CustomUserDetails(credentials);
     }
 
 }

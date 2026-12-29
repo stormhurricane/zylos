@@ -1,6 +1,7 @@
 package com.zylos.backend.features.user;
 
 import com.zylos.backend.features.user.dto.NewUser;
+import com.zylos.backend.features.user.dto.UserCredentials;
 import com.zylos.backend.features.user.dto.UserPrivateResponse;
 import com.zylos.backend.features.user.dto.UserPublicResponse;
 import com.zylos.backend.features.user.entity.User;
@@ -9,6 +10,7 @@ import com.zylos.backend.features.user.exception.UserNotFoundException;
 import jakarta.transaction.Transactional;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -54,6 +56,21 @@ public class UserService {
         } catch (DataIntegrityViolationException e) {
             throw new UserAlreadyExistsException(Map.of(), REGISTRATION_CONFLICT_MESSAGE);
         }
+    }
+
+    public Optional<UserCredentials> findCredentials(String identifier) {
+        return userRepository.findByUsernameOrEmail(identifier, identifier)
+                .map(user -> new UserCredentials(
+                        user.getId(),
+                        user.getUsername(),
+                        user.getEmail(),
+                        user.getPassword(),
+                        user.getFirstName(),
+                        user.getLastName(),
+                        user.getAvatarUrl(),
+                        user.getRole(),
+                        user.getStatus()
+                ));
     }
 
     public UserPrivateResponse getPrivateProfile(UUID userId) {

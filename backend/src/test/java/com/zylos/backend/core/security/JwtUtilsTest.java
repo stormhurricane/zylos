@@ -8,7 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.zylos.backend.features.user.SystemRole;
-import com.zylos.backend.features.user.entity.User;
+import com.zylos.backend.features.user.UserStatus;
+import com.zylos.backend.features.user.dto.UserCredentials;
 import jakarta.servlet.http.Cookie;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,22 +30,23 @@ public class JwtUtilsTest {
         this.jwtUtils = new JwtUtils(jwtSecret, jwtExpirationMs, jwtTokenName, false);  
     }
 
-    private User createUser() {
-        User user = User.create(
-                "John", 
-                "Doe", 
-                "john.doe@example.com", 
+    private UserCredentials createUser() {
+        return new UserCredentials(
+                null,
                 "johndoe",
+                "john.doe@example.com",
                 "password",
-                SystemRole.TEACHER
+                "John",
+                "Doe",
+                null,
+                SystemRole.TEACHER,
+                UserStatus.APPROVED
         );
-
-        return user;
     }
 
     @Test 
     public void shouldGenerateAndValidateTokenSuccesfully() {
-        User user = createUser();
+        UserCredentials user = createUser();
         
         CustomUserDetails userDetails = new CustomUserDetails(user);
 
@@ -66,7 +68,7 @@ public class JwtUtilsTest {
 
     @Test 
     public void shouldReturnFalse_whenTokenIsManipulated() {
-        User user = createUser();
+        UserCredentials user = createUser();
         CustomUserDetails userDetails = new CustomUserDetails(user);
 
         ResponseCookie cookie = jwtUtils.generateJwtCookie(userDetails);
@@ -87,7 +89,7 @@ public class JwtUtilsTest {
                 jwtTokenName,
                 false
         );
-        User user = createUser();
+        UserCredentials user = createUser();
 
         CustomUserDetails userDetails = new CustomUserDetails(user);
 
@@ -101,7 +103,7 @@ public class JwtUtilsTest {
     public void shouldReturnFalse_whenTokenIsExpired() throws InterruptedException {
         JwtUtils localJwtUtils = new JwtUtils(jwtSecret, 1, jwtTokenName, false);
 
-        User user = createUser();
+        UserCredentials user = createUser();
 
         CustomUserDetails customUserDetails = new CustomUserDetails(user);
         ResponseCookie cookie = localJwtUtils.generateJwtCookie(customUserDetails);
@@ -152,7 +154,7 @@ public class JwtUtilsTest {
 
     @Test 
     public void cookieSecurityFlags() {
-        User user = createUser();
+        UserCredentials user = createUser();
         CustomUserDetails userDetails = new CustomUserDetails(user);
         ResponseCookie cookie = jwtUtils.generateJwtCookie(userDetails);
         
