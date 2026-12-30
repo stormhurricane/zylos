@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import { LoadingSpinner } from "../../layouts/components/LoadingSpinner";
+import { LoadingSpinner } from "../../components/common/LoadingSpinner";
 
 interface ProtectedRouteProps {
     allowedRoles?: string[];
