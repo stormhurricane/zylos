@@ -1,5 +1,5 @@
 import { PublicProfileComponent } from "../components/PublicProfileComponent";
-import { userApi } from "../api/userApi";
+import { authApi } from "../../../auth/api/authApi";
 import { NavLink } from "react-router-dom";
 import { LoadingSpinner } from "../../../components/common/LoadingSpinner";
 import { ErrorMessage } from "../../../components/common/ErrorMessage";
@@ -9,7 +9,7 @@ export const MyProfilePage = () => {
 
     const { data: userData, isLoading, isError } = useQuery({
         queryKey: ["privateProfile"],
-        queryFn: () => userApi.getPrivateProfile()
+        queryFn: () => authApi.getCurrentUser()
     })
 
     if (isLoading) {

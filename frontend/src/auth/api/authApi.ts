@@ -2,6 +2,12 @@ import { apiClient } from "../../api/setupClient";
 import { type LoginRequest, type RegisterRequest, type CurrentUser } from "../../types/index";
 
 export const authApi = {
+    getCurrentUser: async (): Promise<CurrentUser> => {
+        return apiClient<CurrentUser>("v1/users/me", {
+            method: "GET"
+        });
+    },
+
     register: async (formData: RegisterRequest): Promise<void> => {
         return apiClient<void>("v1/auth/register", {
             method: "POST",
