@@ -5,7 +5,7 @@ import { ProtectedRoute } from './auth/guards/ProtectedRoute';
 import { Dashboard } from './features/dashboard/pages/Dashboard';
 import { AppLayout } from './layouts/AppLayout';
 import { AuthLayout } from './layouts/AuthLayout';
-import { NotFoundPage } from './layouts/pages/NotFoundPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { MyProfilePage } from './features/user/views/MyProfilePage';
 import { PublicProfilePage } from './features/user/views/PublicProfilePage';
 
