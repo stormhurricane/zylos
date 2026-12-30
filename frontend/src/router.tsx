@@ -6,6 +6,8 @@ import { Dashboard } from './features/dashboard/pages/Dashboard';
 import { AppLayout } from './layouts/AppLayout';
 import { AuthLayout } from './layouts/AuthLayout';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ImprintPage } from './pages/ImprintPage';
+import { PrivacyPage } from './pages/PrivacyPage';
 import { MyProfilePage } from './features/user/views/MyProfilePage';
 import { PublicProfilePage } from './features/user/views/PublicProfilePage';
 
@@ -35,6 +37,8 @@ const router = createBrowserRouter([
                     },
                 ]
             },
+            { path: "imprint", element: <ImprintPage /> },
+            { path: "privacy", element: <PrivacyPage /> },
             { path: "*", element: <NotFoundPage /> }
         ]
     }

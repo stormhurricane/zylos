@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { Header } from "./components/Header";
+import { Footer } from "./components/Footer";
 
 export const AppLayout = () => {
     return (
@@ -10,11 +11,7 @@ export const AppLayout = () => {
                 <Outlet/>
             </main>
 
-            <footer className="w-full border-t border-border-subtle bg-bg-surface/50 py-4">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-text-muted">
-                    © {new Date().getFullYear()} Zylos. All rights reserved.
-                </div>
-            </footer>
+            <Footer/>
         </div>
     );
 };
