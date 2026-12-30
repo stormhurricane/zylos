@@ -22,11 +22,11 @@ export async function apiClient<T>(
     });
 
     if(!response.ok) {
-        const errorData: ApiError = await response.json().catch(() => {});
+        const errorData: ApiError | null = await response.json().catch(() => null);
 
         throw new ApiError({
-            ... errorData,
-            status: errorData.status ?? response.status,
+            ...errorData,
+            status: errorData?.status ?? response.status,
         });
     }
 
