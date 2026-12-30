@@ -1,4 +1,4 @@
-import { ProfilePicture } from "../../../layouts/components/ProfilePicture";
+import { ProfilePicture } from "./ProfilePicture";
 
 interface PublicProfileComponentProps {
     firstName: string;
