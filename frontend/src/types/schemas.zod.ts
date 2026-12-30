@@ -26,7 +26,7 @@ export const RegisterBody = zod.object({
   "email": zod.string(),
   "password": zod.string().min(registerBodyPasswordMin).max(registerBodyPasswordMax),
   "username": zod.string().min(registerBodyUsernameMin).max(registerBodyUsernameMax),
-  "role": zod.enum(['STUDENT', 'TEACHER', 'ADMIN'])
+  "role": zod.enum(['STUDENT', 'TEACHER'])
 })
 
 export const RegisterResponse = zod.unknown()

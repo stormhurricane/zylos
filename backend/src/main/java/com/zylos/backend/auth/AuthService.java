@@ -30,7 +30,7 @@ public class AuthService {
                 request.email(),
                 request.username(),
                 request.password(),
-                request.role()
+                request.role().toSystemRole()
         ));
     }
 

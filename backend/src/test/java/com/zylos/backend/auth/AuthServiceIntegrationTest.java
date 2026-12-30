@@ -2,6 +2,7 @@ package com.zylos.backend.auth;
 
 import com.BaseIntegrationTest;
 import com.zylos.backend.auth.dto.RegisterRequest;
+import com.zylos.backend.auth.dto.RegistrationRole;
 import com.zylos.backend.features.user.SystemRole;
 import com.zylos.backend.features.user.UserRepository;
 import com.zylos.backend.features.user.UserStatus;
@@ -36,8 +37,8 @@ class AuthServiceIntegrationTest extends BaseIntegrationTest {
                 "Doe", 
                 "john.doe_student@example.com", 
                 "SecurePassword123!", 
-                "johndoe_student", 
-                SystemRole.STUDENT
+                "johndoe_student",
+                RegistrationRole.STUDENT
         );
 
         authService.register(request);
@@ -69,8 +70,8 @@ class AuthServiceIntegrationTest extends BaseIntegrationTest {
                 "Doe", 
                 "john.doe_teacher@example.com", 
                 "SecurePassword123!", 
-                "johndoe_teacher", 
-                SystemRole.TEACHER
+                "johndoe_teacher",
+                RegistrationRole.TEACHER
         );
 
         authService.register(request);

@@ -99,6 +99,27 @@ public class AuthRegistrationIntegrationTest extends BaseIntegrationTest {
     }
 
     @Test
+    public void shouldReturnBadRequest_whenRoleIsAdmin() throws Exception {
+        String requestBody = """
+            {
+                "firstName": "John",
+                "lastName": "Smith",
+                "email": "admin-attempt@example.com",
+                "username": "johnadmin",
+                "password": "SecurePassword123!",
+                "role": "ADMIN"
+            }
+                """;
+
+        mockMvc.perform(
+                post("/api/v1/auth/register")
+                        .contentType("application/json")
+                        .content(requestBody)
+        )
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     public void shouldReturnBadRequest_whenValidationFails() throws Exception {
         String requestBody = """
             {

@@ -95,7 +95,7 @@ export interface components {
             password: string;
             username: string;
             /** @enum {string} */
-            role: "STUDENT" | "TEACHER" | "ADMIN";
+            role: "STUDENT" | "TEACHER";
         };
         LoginRequest: {
             identifier: string;
