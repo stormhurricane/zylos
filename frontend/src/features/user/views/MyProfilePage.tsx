@@ -2,7 +2,7 @@ import { PublicProfileComponent } from "../components/PublicProfileComponent";
 import { userApi } from "../api/userApi";
 import { NavLink } from "react-router-dom";
 import { LoadingSpinner } from "../../../layouts/components/LoadingSpinner";
-import { ErrorMessage } from "../../../layouts/components/ErrorMessage";
+import { ErrorMessage } from "../../../components/common/ErrorMessage";
 import { useQuery } from "@tanstack/react-query";
 
 export const MyProfilePage = () => {
