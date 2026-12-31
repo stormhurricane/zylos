@@ -1,5 +1,5 @@
-import { apiClient } from "../../api/setupClient";
-import { type LoginRequest, type RegisterRequest, type CurrentUser } from "../../types/index";
+import { apiClient } from "../../../api/setupClient";
+import { type LoginRequest, type RegisterRequest, type CurrentUser } from "../../../types/index";
 
 export const authApi = {
     getCurrentUser: async (): Promise<CurrentUser> => {

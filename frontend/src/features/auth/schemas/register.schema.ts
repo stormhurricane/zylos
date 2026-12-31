@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { RegisterBody } from "../../types/schemas.zod";
+import { RegisterBody } from "../../../types/schemas.zod";
 
 // extension of openAPI created schema with Frontend only parts
 export const registerSchema = RegisterBody.extend({

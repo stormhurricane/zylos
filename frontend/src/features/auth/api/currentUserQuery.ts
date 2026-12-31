@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { authApi } from "./authApi";
-import { type CurrentUser } from "../../types";
+import { type CurrentUser } from "../../../types";
 
 // Single source for the "me" query: AuthProvider and MyProfilePage share one cache entry.
 export const currentUserQuery = queryOptions({

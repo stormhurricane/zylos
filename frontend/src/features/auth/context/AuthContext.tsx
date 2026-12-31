@@ -1,4 +1,4 @@
-import { type LoginRequest, type CurrentUser } from "../../types";
+import { type LoginRequest, type CurrentUser } from "../../../types";
 import { createContext } from "react";
 
 export interface AuthContextType {

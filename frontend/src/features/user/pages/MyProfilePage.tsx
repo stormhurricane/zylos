@@ -1,5 +1,5 @@
 import { PublicProfileComponent } from "../components/PublicProfileComponent";
-import { currentUserQuery } from "../../../auth/api/currentUserQuery";
+import { currentUserQuery } from "../../auth/api/currentUserQuery";
 import { NavLink } from "react-router-dom";
 import { LoadingSpinner } from "../../../components/common/LoadingSpinner";
 import { ErrorMessage } from "../../../components/common/ErrorMessage";

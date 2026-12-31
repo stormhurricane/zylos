@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { server } from "../../test/setup";
+import { server } from "../../../test/setup";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { AuthProvider } from "./AuthProvider";
 import { useAuth } from "../hooks/useAuth";
 import { http, HttpResponse } from "msw";
-import type { ErrorResponse } from "../../types";
+import type { ErrorResponse } from "../../../types";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 

@@ -6,9 +6,9 @@ import { MemoryRouter, Routes, Route, type InitialEntry } from "react-router-dom
 import { Login } from "./Login";
 import { AuthProvider } from "../context/AuthProvider";
 import { toast } from 'sonner';
-import { server } from "../../test/setup";
+import { server } from "../../../test/setup";
 import { http, HttpResponse } from "msw";
-import { type CurrentUser, type ErrorResponse } from "../../types";
+import { type CurrentUser, type ErrorResponse } from "../../../types";
 
 
 vi.mock('sonner', () => ({

@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import logo from '../../assets/logo_round.webp'; 
 import { ProfilePicture } from '../../features/user/components/ProfilePicture';
-import { useAuth } from '../../auth/hooks/useAuth';
+import { useAuth } from '../../features/auth/hooks/useAuth';
 
 export const Header = () => {
     const { user } = useAuth();

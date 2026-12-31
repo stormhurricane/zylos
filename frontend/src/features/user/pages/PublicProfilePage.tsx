@@ -1,7 +1,7 @@
 import { NavLink, useParams } from "react-router-dom";
 import { PublicProfileComponent } from "../components/PublicProfileComponent";
 import { userApi } from "../api/userApi";
-import { useAuth } from "../../../auth/hooks/useAuth";
+import { useAuth } from "../../auth/hooks/useAuth";
 import { LoadingSpinner } from "../../../components/common/LoadingSpinner";
 import { ErrorMessage } from "../../../components/common/ErrorMessage";
 import { useQuery } from "@tanstack/react-query";

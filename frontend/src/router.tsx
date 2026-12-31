@@ -1,15 +1,15 @@
 import { createBrowserRouter, Navigate, } from 'react-router-dom';
-import { Login } from './auth/components/Login';
-import { Register } from './auth/components/Register';
-import { ProtectedRoute } from './auth/guards/ProtectedRoute';
+import { Login } from './features/auth/components/Login';
+import { Register } from './features/auth/components/Register';
+import { ProtectedRoute } from './features/auth/guards/ProtectedRoute';
 import { Dashboard } from './features/dashboard/pages/Dashboard';
 import { AppLayout } from './layouts/AppLayout';
 import { AuthLayout } from './layouts/AuthLayout';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ImprintPage } from './pages/ImprintPage';
 import { PrivacyPage } from './pages/PrivacyPage';
-import { MyProfilePage } from './features/user/views/MyProfilePage';
-import { PublicProfilePage } from './features/user/views/PublicProfilePage';
+import { MyProfilePage } from './features/user/pages/MyProfilePage';
+import { PublicProfilePage } from './features/user/pages/PublicProfilePage';
 
 const router = createBrowserRouter([
     { 

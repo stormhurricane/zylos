@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { type LoginFormData, LoginSchema } from '../schemas/login.schema';
-import { type ErrorResponse } from '../../types';
+import { type ErrorResponse } from '../../../types';
 import { useAuth } from '../hooks/useAuth';
 
 export const Login =()  => {

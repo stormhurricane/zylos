@@ -1,7 +1,7 @@
 import { RouterProvider } from 'react-router-dom';
 import './App.css'
 import router from './router';
-import { AuthProvider } from './auth/context/AuthProvider';
+import { AuthProvider } from './features/auth/context/AuthProvider';
 
 function App() {
   return (

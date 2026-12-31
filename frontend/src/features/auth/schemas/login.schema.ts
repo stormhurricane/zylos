@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { LoginBody } from "../../types/schemas.zod";
+import { LoginBody } from "../../../types/schemas.zod";
 
 export const LoginSchema = LoginBody.extend({
     identifier: z.string().trim().min(1, "Please enter your username or email"),

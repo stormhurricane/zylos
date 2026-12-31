@@ -1,4 +1,4 @@
-import { type LoginRequest, type CurrentUser } from "../../types";
+import { type LoginRequest, type CurrentUser } from "../../../types";
 import { type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { authApi } from "../api/authApi";

@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { useLocation, Navigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
-import { UserRole, type ErrorResponse } from "../../types/index";
+import { UserRole, type ErrorResponse } from "../../../types/index";
 import { authApi } from "../api/authApi";
 import { registerSchema, type RegisterFormData } from "../schemas/register.schema";
 

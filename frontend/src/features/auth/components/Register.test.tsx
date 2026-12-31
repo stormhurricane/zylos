@@ -6,8 +6,8 @@ import { MemoryRouter } from "react-router-dom";
 import { toast } from 'sonner';
 import { http, HttpResponse } from "msw";
 import { Register } from "./Register";
-import { server } from "../../test/setup";
-import { UserRole, type ErrorResponse } from "../../types";
+import { server } from "../../../test/setup";
+import { UserRole, type ErrorResponse } from "../../../types";
 import type { RegisterFormData } from "../schemas/register.schema";
 import { AuthProvider } from "../context/AuthProvider";
 
