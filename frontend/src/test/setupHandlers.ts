@@ -32,9 +32,14 @@ const LoginHandler = http.post("**/api/v1/auth/login",
     }
 );
 
-export const handlers = [ 
+const LogoutHandler = http.post("**/api/v1/auth/logout",
+    () => new HttpResponse(null, { status: 204 })
+);
+
+export const handlers = [
     RegisterHandler,
     MeHandler,
-    LoginHandler
+    LoginHandler,
+    LogoutHandler
 ];
 

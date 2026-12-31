@@ -1,14 +1,28 @@
 import { describe, it, expect } from "vitest";
 import { server } from "../../test/setup";
-import { renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
 import { AuthProvider } from "./AuthProvider";
 import { useAuth } from "../hooks/useAuth";
 import { http, HttpResponse } from "msw";
 import type { ErrorResponse } from "../../types";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ReactNode } from "react";
+
+// fresh client per test so cached "me" data does not leak between tests
+const createWrapper = () => {
+    const queryClient = new QueryClient({
+        defaultOptions: { queries: { retry: false } },
+    });
+    return ({ children }: { children: ReactNode }) => (
+        <QueryClientProvider client={queryClient}>
+            <AuthProvider>{children}</AuthProvider>
+        </QueryClientProvider>
+    );
+};
 
 describe("AuthContext Test", () => {
     it("loads user data using 'me' endpoint", async () => {
-        const { result } = renderHook(() => useAuth(), { wrapper: AuthProvider});
+        const { result } = renderHook(() => useAuth(), { wrapper: createWrapper() });
 
         await waitFor(() => {
             expect(result.current.isLoading).toBe(false);
@@ -33,7 +47,7 @@ describe("AuthContext Test", () => {
             })
         );
 
-        const { result } = renderHook(() => useAuth(), { wrapper: AuthProvider });
+        const { result } = renderHook(() => useAuth(), { wrapper: createWrapper() });
         await waitFor(() => {
             expect(result.current.isLoading).toBe(false);
         });
@@ -41,4 +55,20 @@ describe("AuthContext Test", () => {
         expect(result.current.user).toBeNull();
 
     });
-}); 
+
+    it("sets user to null after logout", async () => {
+        const { result } = renderHook(() => useAuth(), { wrapper: createWrapper() });
+        await waitFor(() => {
+            expect(result.current.user).not.toBeNull();
+        });
+
+        await act(async () => {
+            await result.current.logout();
+        });
+
+        // TanStack batches observer notifications asynchronously, so wait for the re-render
+        await waitFor(() => {
+            expect(result.current.user).toBeNull();
+        });
+    });
+});

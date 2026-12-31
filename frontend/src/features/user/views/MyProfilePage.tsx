@@ -1,5 +1,5 @@
 import { PublicProfileComponent } from "../components/PublicProfileComponent";
-import { authApi } from "../../../auth/api/authApi";
+import { currentUserQuery } from "../../../auth/api/currentUserQuery";
 import { NavLink } from "react-router-dom";
 import { LoadingSpinner } from "../../../components/common/LoadingSpinner";
 import { ErrorMessage } from "../../../components/common/ErrorMessage";
@@ -7,10 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 
 export const MyProfilePage = () => {
 
-    const { data: userData, isLoading, isError } = useQuery({
-        queryKey: ["privateProfile"],
-        queryFn: () => authApi.getCurrentUser()
-    })
+    const { data: userData, isLoading, isError } = useQuery(currentUserQuery);
 
     if (isLoading) {
         return <LoadingSpinner/>;
