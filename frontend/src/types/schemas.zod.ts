@@ -51,4 +51,3 @@ export const GetPublicProfileResponse = zod.unknown()
 
 
 export const GetPrivateProfileResponse = zod.unknown()
-

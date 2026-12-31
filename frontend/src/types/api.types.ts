@@ -101,14 +101,6 @@ export interface components {
             identifier: string;
             password: string;
         };
-        UserPublicResponse: {
-            /** Format: uuid */
-            id?: string;
-            firstName?: string;
-            lastName?: string;
-            username?: string;
-            avatarUrl?: string;
-        };
         UserPrivateResponse: {
             /** Format: uuid */
             id?: string;
@@ -118,6 +110,14 @@ export interface components {
             email?: string;
             avatarUrl?: string;
             roles?: string[];
+        };
+        UserPublicResponse: {
+            /** Format: uuid */
+            id?: string;
+            firstName?: string;
+            lastName?: string;
+            username?: string;
+            avatarUrl?: string;
         };
         ErrorResponse: {
             /**
