@@ -7,7 +7,8 @@ interface ProfilePictureProps {
 };
 
 export const ProfilePicture = ({ avatarUrl, name, size = "md"}: ProfilePictureProps) => {
-    const [hasError, setHasError] = useState(false);
+    // remember which URL failed, so a new avatarUrl gets a fresh attempt
+    const [failedUrl, setFailedUrl] = useState<string | undefined>(undefined);
 
     const sizeClasses = {
         sm: "w-8 h-8 text-xs",
@@ -15,12 +16,12 @@ export const ProfilePicture = ({ avatarUrl, name, size = "md"}: ProfilePicturePr
         lg: "w-16 h-16 text-lg"
     }[size];
 
-    if(avatarUrl && !hasError) {
+    if(avatarUrl && avatarUrl !== failedUrl) {
         return (
             <img 
                 src={avatarUrl}
                 alt={name}
-                onError={() => setHasError(true)}
+                onError={() => setFailedUrl(avatarUrl)}
                 className={`${sizeClasses} rounded-full object-cover select-none`}
             />
         );
