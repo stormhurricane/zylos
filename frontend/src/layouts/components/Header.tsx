@@ -4,7 +4,7 @@ import { ProfilePicture } from '../../features/user/components/ProfilePicture';
 import { useAuth } from '../../features/auth/hooks/useAuth';
 
 export const Header = () => {
-    const { user } = useAuth();
+    const { user, logout } = useAuth();
     return (
         <header className="sticky top-0 z-40 w-full border-b border-border-subtle bg-surface/80 backdrop-blur-md">
             <div className="flex h-16 items-center justify-between px-6 max-w-7xl mx-auto">                
@@ -45,6 +45,13 @@ export const Header = () => {
                     </NavLink>
 
                     
+                    <button
+                        type="button"
+                        onClick={() => void logout()}
+                        className="text-sm font-medium text-content-secondary hover:text-content-primary transition-colors"
+                    >
+                        Logout
+                    </button>
                 </nav>  
             </div>
         </header>
