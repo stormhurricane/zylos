@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { type LoginFormData, LoginSchema } from '../schemas/login.schema';
-import { type ErrorResponse } from '../../../types';
+import { ApiError } from '../../../api/apiErrors';
 import { useAuth } from '../hooks/useAuth';
 
 export const Login =()  => {
@@ -24,7 +24,7 @@ export const Login =()  => {
 	
 	const { mutate, isPending, isError, error } = useMutation<
 		unknown,
-		ErrorResponse,
+		ApiError,
 		LoginFormData
 	>({
 		mutationFn: login,

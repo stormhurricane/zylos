@@ -45,7 +45,7 @@ export const Register = () => {
     // useMutation is used to send requests to send server
     const { mutate, isPending, isError, error } = useMutation<
         unknown,
-        ErrorResponse,
+        ApiError,
         Omit<RegisterFormData, "emailCopy">
     >({ 
         mutationFn: authApi.register, 
