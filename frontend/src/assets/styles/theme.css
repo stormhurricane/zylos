@@ -39,9 +39,9 @@
   color-scheme: dark;
 
   /* Brand Mapping */
-  --color-brand-primary: var(--pr-green-400);
-  --color-brand-primary-soft: var(--pr-green-400-soft);
-  --color-brand-secondary: var(--pr-blue-400);
+  --brand-primary: var(--pr-green-400);
+  --brand-primary-soft: var(--pr-green-400-soft);
+  --brand-secondary: var(--pr-blue-400);
 
   /* Surface & Canvas Hierarchy */
   --bg-app: var(--pr-slate-900);
@@ -52,14 +52,14 @@
   /* Typography (DRASTISCH AUFGEHELLE) */
   --text-primary: var(--pr-white);
   --text-secondary: var(--pr-slate-200);
-  --text-muted: var(--pr-slate-400);
+  --text-muted: var(--pr-slate-500);
 
   /* Status */
   --status-error: var(--pr-red-500);
   --status-success: var(--pr-green-400);
 
   /* Shadows don't render on dark surfaces; rely on stroke borders instead */
-  --shadow-card: 0 0 0 1px var(--border-subtle);
+  --card-shadow: 0 0 0 1px var(--border-subtle);
 }
 
 /* ============================================================================
@@ -70,9 +70,9 @@
   color-scheme: light;
 
   /* Brand Mapping */
-  --color-brand-primary: var(--pr-green-600);
-  --color-brand-primary-soft: var(--pr-green-600-soft);
-  --color-brand-secondary: var(--pr-blue-600);
+  --brand-primary: var(--pr-green-600);
+  --brand-primary-soft: var(--pr-green-600-soft);
+  --brand-secondary: var(--pr-blue-600);
 
   /* Surface & Canvas Hierarchy */
   --bg-app: var(--pr-slate-100);
@@ -90,5 +90,5 @@
   --status-success: var(--pr-green-600);
 
   /* Shadows for light mode elevation */
-  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
 }
