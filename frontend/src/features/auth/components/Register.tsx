@@ -1,12 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { useForm, useWatch } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { useLocation, Navigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
-import { UserRole, type ErrorResponse } from "../../../types/index";
+import { UserRole } from "../../../types/index";
+import { ApiError } from "../../../api/apiErrors";
 import { authApi } from "../api/authApi";
 import { registerSchema, type RegisterFormData } from "../schemas/register.schema";
 
@@ -39,9 +39,6 @@ export const Register = () => {
         name: 'role'
     });
 
-    const isTest = import.meta.env.MODE === 'test';
-    const REDIRECT_DELAY = isTest ? 0 : 2000;
-
     // useMutation is used to send requests to send server
     const { mutate, isPending, isError, error } = useMutation<
         unknown,
@@ -49,16 +46,13 @@ export const Register = () => {
         Omit<RegisterFormData, "emailCopy">
     >({ 
         mutationFn: authApi.register, 
-        onSuccess: async () => { 
+        onSuccess: () => { 
             // what is called on succes
             toast.success("Success! Forwarding to login...");
                 
-            if(REDIRECT_DELAY > 0){
-                await new Promise((resolve) => setTimeout(resolve, REDIRECT_DELAY));
-            }
             navigate("/login");
         },
-        onError: (error: ErrorResponse) => {
+        onError: (error: ApiError) => {
             // what happens on error
             const fieldErrors = error.errors;
             if (fieldErrors && Object.keys(fieldErrors).length > 0) {
